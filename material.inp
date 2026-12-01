@@ -1,7 +1,7 @@
 % Material data for MIT Core
 
-set acelib "/home/joseph/nuclear_data/ace/downloads/Lib81/Lib81.xsdata" %<---must be set correctly for your local machine
-%set acelib "/home/joseph/nuclear_data/ace/lin81/Lib81/endfb81.xsdata"
+%set acelib "/home/joseph/nuclear_data/ace/downloads/Lib81/Lib81.xsdata" %<---must be set correctly for your local machine
+set acelib "/home/joseph/nuclear_data/ace/lib81/Lib81/endfb81.xsdata"
 
 %Thermal Scattering data
 
@@ -100,6 +100,37 @@ mat rpv_steel -7.80 tmp 300 rgb 90 0 255
 % Stainless Steel 304 — Hanlon composition
 % Weight fractions: Si 0.60%, Cr 19.0%, Mn 2.00%, Fe 68.4%, Ni 10.0%
 mat ss304 -8.03 tmp 573 rgb 180 180 180
+
+% Silicon: total Si = 0.0060
+14028.10c -0.00553338000
+14029.10c -0.00028110000
+14030.10c -0.00018552000
+
+% Chromium: total Cr = 0.1900
+24050.10c -0.00825550000
+24052.10c -0.15919910000
+24053.10c -0.01805190000
+24054.10c -0.00449350000
+
+% Manganese: total Mn = 0.0200
+25055.10c -0.02000000000
+
+% Iron: total Fe = 0.6840
+26054.10c -0.03997980000
+26056.10c -0.62759736000
+26057.10c -0.01449396000
+26058.10c -0.00192888000
+
+% Nickel: total Ni = 0.1000
+28058.10c -0.06807700000
+28060.10c -0.02622300000
+28061.10c -0.00114000000
+28062.10c -0.00363400000
+28064.10c -0.00092600000
+
+% Stainless Steel 304 — Hanlon composition
+% Weight fractions: Si 0.60%, Cr 19.0%, Mn 2.00%, Fe 68.4%, Ni 10.0%
+mat ss304_baffle -8.03 tmp 573 rgb 170 170 170
 
 % Silicon: total Si = 0.0060
 14028.10c -0.00553338000

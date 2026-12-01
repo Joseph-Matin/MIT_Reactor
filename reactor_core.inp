@@ -1,189 +1,124 @@
 include material.inp
 
-% ============================================================
-% Hanlon-style finite 3-D LEU plate-fuel core
-% Assembly geometry taken from the verified inf_assembly.inp
-% Dimensions in cm
+% Hanlon-style finite 3-D LEU plate-fuel core (unpoisoned).
+% Conceptual geometry; not a validated naval reactor model.
+% All dimensions in cm. material.inp must define water, fuel_leu,
+% clad_zr4, ss304, and rpv_steel.
+% Fuel meat thickness = 0.25; broad-face cladding = 0.04 per side.
+% Finite plate centre spacing = 1.06; fuel plate length = 4.49.
+% Assembly footprint / lattice pitch = 5.30 x 5.30; height = 100.
+% Universe 10: plates long in y; 11: plates long in x; 12: water.
 %
-% Fuel meat thickness       = 0.25 cm
-% Cladding thickness        = 0.04 cm on each broad face
-% Total plate thickness     = 0.33 cm
-% Plate centre spacing      = 1.245 cm
-% Assembly width / pitch    = 6.225 cm
-% Active height             = 100 cm
-%
-% The infinite-assembly geometry is reused as two universes:
-%   Universe 10: plates long in y, thin in x
-%   Universe 11: plates long in x, thin in y (90-degree rotation)
-% ============================================================
+% RADIAL CONVENTION: The fuel-region radius is 55.0 cm so that the
+% outermost four assemblies fit whole inside the steel baffle.
+% Baffle is 55.0--57.2 cm, barrel is 57.2--62.9 cm.
+% Hanlon Table 5.1's footnote instead identifies 55.0 cm as the
+% OUTER baffle / INNER barrel radius: this deck deliberately differs.
 
-% ------------------------------------------------------------
-% Criticality and population settings
-% ------------------------------------------------------------
 set bc 1
-set pop 20000 100 100
-set power 150.0
-
-% ------------------------------------------------------------
-% Core and reflector dimensions
-% ------------------------------------------------------------
-% Active core radius = 55 cm, height = 100 cm
-% Baffle thickness = 2.2 cm
-% Barrel thickness = 5.7 cm
-% RPV inner radius = 75.9 cm
-% RPV outer radius = 83.5 cm
+set pop 500000 100 20
+%set power 1.50E8
 
 surf core_cyl     cylz 0.0 0.0 55.0
 surf baffle_cyl   cylz 0.0 0.0 57.2
 surf barrel_cyl   cylz 0.0 0.0 62.9
 surf rpv_in_cyl   cylz 0.0 0.0 75.9
 surf rpv_out_cyl  cylz 0.0 0.0 83.5
-
 surf z_bottom pz -50.0
 surf z_top    pz  50.0
 
-% ------------------------------------------------------------
-% Assembly universe 10: plates long in y, thin in x
-% Exact dimensions from inf_assembly.inp
-% Assembly box = 6.225 cm x 6.225 cm
-% Plate centres = -2.490, -1.245, 0, 1.245, 2.490 cm
-% ------------------------------------------------------------
-
-surf u10_box cuboid -3.1125 3.1125 -3.1125 3.1125 -50.0 50.0
-
-surf u10_f1 cuboid -2.615 -2.365 -3.1125 3.1125 -50.0 50.0
-surf u10_c1 cuboid -2.655 -2.325 -3.1125 3.1125 -50.0 50.0
-
-surf u10_f2 cuboid -1.370 -1.120 -3.1125 3.1125 -50.0 50.0
-surf u10_c2 cuboid -1.410 -1.080 -3.1125 3.1125 -50.0 50.0
-
-surf u10_f3 cuboid -0.125 0.125 -3.1125 3.1125 -50.0 50.0
-surf u10_c3 cuboid -0.165 0.165 -3.1125 3.1125 -50.0 50.0
-
-surf u10_f4 cuboid 1.120 1.370 -3.1125 3.1125 -50.0 50.0
-surf u10_c4 cuboid 1.080 1.410 -3.1125 3.1125 -50.0 50.0
-
-surf u10_f5 cuboid 2.365 2.615 -3.1125 3.1125 -50.0 50.0
-surf u10_c5 cuboid 2.325 2.655 -3.1125 3.1125 -50.0 50.0
-
+% Universe 10: five y-long plates inside a 5.30-cm square.
+surf u10_box cuboid -2.65 2.65 -2.65 2.65 -50.0 50.0
+surf u10_f1 cuboid -2.245 -1.995 -2.245 2.245 -50.0 50.0
+surf u10_c1 cuboid -2.285 -1.955 -2.245 2.245 -50.0 50.0
+surf u10_f2 cuboid -1.185 -0.935 -2.245 2.245 -50.0 50.0
+surf u10_c2 cuboid -1.225 -0.895 -2.245 2.245 -50.0 50.0
+surf u10_f3 cuboid -0.125 0.125 -2.245 2.245 -50.0 50.0
+surf u10_c3 cuboid -0.165 0.165 -2.245 2.245 -50.0 50.0
+surf u10_f4 cuboid 0.935 1.185 -2.245 2.245 -50.0 50.0
+surf u10_c4 cuboid 0.895 1.225 -2.245 2.245 -50.0 50.0
+surf u10_f5 cuboid 1.995 2.245 -2.245 2.245 -50.0 50.0
+surf u10_c5 cuboid 1.955 2.285 -2.245 2.245 -50.0 50.0
 cell u10_fuel1 10 fuel_leu -u10_f1
 cell u10_clad1 10 clad_zr4 -u10_c1 u10_f1
-
 cell u10_fuel2 10 fuel_leu -u10_f2
 cell u10_clad2 10 clad_zr4 -u10_c2 u10_f2
-
 cell u10_fuel3 10 fuel_leu -u10_f3
 cell u10_clad3 10 clad_zr4 -u10_c3 u10_f3
-
 cell u10_fuel4 10 fuel_leu -u10_f4
 cell u10_clad4 10 clad_zr4 -u10_c4 u10_f4
-
 cell u10_fuel5 10 fuel_leu -u10_f5
 cell u10_clad5 10 clad_zr4 -u10_c5 u10_f5
-
-% Water fills the assembly box outside all five cladding envelopes.
 cell u10_water 10 water -u10_box u10_c1 u10_c2 u10_c3 u10_c4 u10_c5
 
-% ------------------------------------------------------------
-% Assembly universe 11: plates long in x, thin in y
-% This is the 90-degree rotation of universe 10.
-% ------------------------------------------------------------
-
-surf u11_box cuboid -3.1125 3.1125 -3.1125 3.1125 -50.0 50.0
-
-surf u11_f1 cuboid -3.1125 3.1125 -2.615 -2.365 -50.0 50.0
-surf u11_c1 cuboid -3.1125 3.1125 -2.655 -2.325 -50.0 50.0
-
-surf u11_f2 cuboid -3.1125 3.1125 -1.370 -1.120 -50.0 50.0
-surf u11_c2 cuboid -3.1125 3.1125 -1.410 -1.080 -50.0 50.0
-
-surf u11_f3 cuboid -3.1125 3.1125 -0.125 0.125 -50.0 50.0
-surf u11_c3 cuboid -3.1125 3.1125 -0.165 0.165 -50.0 50.0
-
-surf u11_f4 cuboid -3.1125 3.1125 1.120 1.370 -50.0 50.0
-surf u11_c4 cuboid -3.1125 3.1125 1.080 1.410 -50.0 50.0
-
-surf u11_f5 cuboid -3.1125 3.1125 2.365 2.615 -50.0 50.0
-surf u11_c5 cuboid -3.1125 3.1125 2.325 2.655 -50.0 50.0
-
+% Universe 11: rotated by 90 degrees, five x-long plates.
+surf u11_box cuboid -2.65 2.65 -2.65 2.65 -50.0 50.0
+surf u11_f1 cuboid -2.245 2.245 -2.245 -1.995 -50.0 50.0
+surf u11_c1 cuboid -2.245 2.245 -2.285 -1.955 -50.0 50.0
+surf u11_f2 cuboid -2.245 2.245 -1.185 -0.935 -50.0 50.0
+surf u11_c2 cuboid -2.245 2.245 -1.225 -0.895 -50.0 50.0
+surf u11_f3 cuboid -2.245 2.245 -0.125 0.125 -50.0 50.0
+surf u11_c3 cuboid -2.245 2.245 -0.165 0.165 -50.0 50.0
+surf u11_f4 cuboid -2.245 2.245 0.935 1.185 -50.0 50.0
+surf u11_c4 cuboid -2.245 2.245 0.895 1.225 -50.0 50.0
+surf u11_f5 cuboid -2.245 2.245 1.995 2.245 -50.0 50.0
+surf u11_c5 cuboid -2.245 2.245 1.955 2.285 -50.0 50.0
 cell u11_fuel1 11 fuel_leu -u11_f1
 cell u11_clad1 11 clad_zr4 -u11_c1 u11_f1
-
 cell u11_fuel2 11 fuel_leu -u11_f2
 cell u11_clad2 11 clad_zr4 -u11_c2 u11_f2
-
 cell u11_fuel3 11 fuel_leu -u11_f3
 cell u11_clad3 11 clad_zr4 -u11_c3 u11_f3
-
 cell u11_fuel4 11 fuel_leu -u11_f4
 cell u11_clad4 11 clad_zr4 -u11_c4 u11_f4
-
 cell u11_fuel5 11 fuel_leu -u11_f5
 cell u11_clad5 11 clad_zr4 -u11_c5 u11_f5
-
 cell u11_water 11 water -u11_box u11_c1 u11_c2 u11_c3 u11_c4 u11_c5
 
-% ------------------------------------------------------------
-% Assembly universe 12: water-only position
-% Same dimensions as the verified fuel assembly.
-% ------------------------------------------------------------
+% ss304 Baffle-only lattice position, also a 5.30-cm square.
+surf u12_box cuboid -2.65 2.65 -2.65 2.65 -50.0 50.0
+cell u12_water 12 ss304_baffle -u12_box
 
-surf u12_box cuboid -3.1125 3.1125 -3.1125 3.1125 -50.0 50.0
-cell u12_water 12 water -u12_box
+% 22 x 22 lattice, centred between four assembly positions.
+% 284 complete fuel assemblies; 4 fuel positions in each end row.
+% Checkerboard orientations alternate along both directions.
+% All 22 rows have exactly 22 entries. Outer rows are water-only.
+% Farthest fuel-assembly corner: 54.05 cm from core centre.
+% Approximate U loading: 284 x 8.587125 kg = 2438.74 kg U.
+lat 1 1 0.0 0.0 22 22 5.3
 
-% ------------------------------------------------------------
-% Full-core square lattice
-% 23 x 23 assemblies at the verified 6.225 cm assembly pitch.
-% Lattice centre is at (0,0).
-% The universe map is retained from the uploaded reactor_core.inp.
-% Universe 12 is the water-only peripheral position.
-% ------------------------------------------------------------
+12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12
+12 12 12 12 12 12 12 12 12 10 11 10 11 12 12 12 12 12 12 12 12 12
+12 12 12 12 12 12 10 11 10 11 10 11 10 11 10 11 12 12 12 12 12 12
+12 12 12 12 12 10 11 10 11 10 11 10 11 10 11 10 11 12 12 12 12 12
+12 12 12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 12 12 12
+12 12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 12 12
+12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 12
+12 12 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12
+12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 12
+12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12
+12 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12
+12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12
+12 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12
+12 12 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12
+12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 12
+12 12 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12
+12 12 12 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12
+12 12 12 12 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12 12
+12 12 12 12 12 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12 12 12
+12 12 12 12 12 12 11 10 11 10 11 10 11 10 11 10 12 12 12 12 12 12
+12 12 12 12 12 12 12 12 12 11 10 11 10 12 12 12 12 12 12 12 12 12
+12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12 12
 
-lat 1 1 0.0 0.0 23 23 6.225
-12 12 12 12 12 12 12 12 12 10 11 10 11 10 12 12 12 12 12 12 12 12 12
-12 12 12 12 12 12 12 12 10 11 10 11 10 11 10 12 12 12 12 12 12 12 12
-12 12 12 12 12 12 12 10 11 10 11 10 11 10 11 10 12 12 12 12 12 12 12
-12 12 12 12 12 12 10 11 10 11 10 11 10 11 10 11 10 12 12 12 12 12 12
-12 12 12 12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12 12 12
-12 12 12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12 12
-12 12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12
-12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 12 12
-12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12
-10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 12 12
-11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12
-10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 12 12
-11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12
-10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 11 12
-12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12
-12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 12 12 12
-12 12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12
-12 12 12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12 12
-12 12 12 12 12 10 11 10 11 10 11 10 11 10 11 10 11 10 12 12 12 12 12
-12 12 12 12 12 12 10 11 10 11 10 11 10 11 10 11 10 12 12 12 12 12 12
-12 12 12 12 12 12 12 10 11 10 11 10 11 10 11 10 12 12 12 12 12 12 12
-12 12 12 12 12 12 12 12 10 11 10 11 10 11 10 12 12 12 12 12 12 12 12
-12 12 12 12 12 12 12 12 12 10 11 10 11 10 12 12 12 12 12 12 12 12 12
-
-% ------------------------------------------------------------
-% Root universe: finite cylindrical core and radial reflector
-% ------------------------------------------------------------
-
-cell full_core       0 fill 1 -core_cyl z_bottom -z_top
-cell baffle_region   0 ss304 -baffle_cyl core_cyl z_bottom -z_top
-cell barrel_region   0 ss304 -barrel_cyl baffle_cyl z_bottom -z_top
+% Root universe: finite cylindrical fuel region and reflectors.
+cell full_core        0 fill 1 -core_cyl z_bottom -z_top
+cell baffle_region    0 ss304 -baffle_cyl core_cyl z_bottom -z_top
+cell barrel_region    0 ss304 -barrel_cyl baffle_cyl z_bottom -z_top
 cell reflector_region 0 water -rpv_in_cyl barrel_cyl z_bottom -z_top
-cell rpv_region      0 rpv_steel -rpv_out_cyl rpv_in_cyl z_bottom -z_top
-
-% Radial exterior between the axial end planes.
-cell outside_region  0 outside rpv_out_cyl z_bottom -z_top
-
-% Complete the root universe above and below the active-height region.
-cell top_out         0 outside z_top
-cell bottom_out      0 outside -z_bottom
-
-% ------------------------------------------------------------
-% Geometry plots
-% ------------------------------------------------------------
+cell rpv_region       0 rpv_steel -rpv_out_cyl rpv_in_cyl z_bottom -z_top
+cell outside_region   0 outside rpv_out_cyl z_bottom -z_top
+cell top_out          0 outside z_top
+cell bottom_out       0 outside -z_bottom
 
 plot 3 4000 4000
 plot 1 4000 4000
